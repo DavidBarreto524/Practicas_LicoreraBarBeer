@@ -1,0 +1,33 @@
+# docker-compose.override.yml
+# Este archivo se carga automáticamente junto con docker-compose.yml
+# Úsalo para desarrollo en caliente con recarga automática
+#
+# Para activarlo:
+#   docker compose up -d
+#
+# Para desactivarlo y usar la imagen compilada:
+#   docker compose -f docker-compose.yml up -d
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./backend:/app
+      - /app/target
+      - /app/.m2
+    command: ["./mvnw", "spring-boot:run"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/licorera_db
+      SPRING_DATASOURCE_USERNAME: licorera_user
+      SPRING_DATASOURCE_PASSWORD: licorera_pass
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_DEVTOOLS_RESTART_ENABLED: "true"
+      SPRING_DEVTOOLS_LIVERELOAD_ENABLED: "true"
+
+  frontend:
+    # Frontend ya tiene hot-reload por defecto con npm start
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
