@@ -138,3 +138,4 @@ Una vez que el backend funcione correctamente:
 3. Inicia el frontend y verifica que puedas ver los productos en la carta digital
 
 
+
