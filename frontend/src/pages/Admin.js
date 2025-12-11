@@ -33,7 +33,7 @@ const Admin = () => {
         activo: form.activo,
         categoria: { id: parseInt(form.categoria) }
       };
-      await axios.post('http://localhost:8080/api/productos', producto);
+      await axios.post('/api/productos', producto);
       setMensaje('Producto agregado correctamente');
       setForm({ nombre: '', precio: '', categoria: '', stock: '', activo: true });
     } catch (err) {

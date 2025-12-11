@@ -8,11 +8,11 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ProductoRepository extends JpaRepository<Producto, Integer> {
+public interface ProductoRepository extends JpaRepository<Producto, Long> {
     
     List<Producto> findByActivoTrue();
     
-    List<Producto> findByCategoriaIdAndActivoTrue(Integer categoriaId);
+    List<Producto> findByCategoriaIdAndActivoTrue(Long categoriaId);
     
     @Query("SELECT p FROM Producto p WHERE p.activo = true AND p.stock > 0")
     List<Producto> findProductosDisponibles();
@@ -20,6 +20,6 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
     @Query("SELECT p FROM Producto p WHERE p.activo = true AND p.stock <= p.stockMinimo")
     List<Producto> findProductosStockBajo();
     
-    Optional<Producto> findByIdAndActivoTrue(Integer id);
+    Optional<Producto> findByIdAndActivoTrue(Long id);
 }
 

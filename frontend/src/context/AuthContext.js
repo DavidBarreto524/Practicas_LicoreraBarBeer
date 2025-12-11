@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
 
 const AuthContext = createContext(null);
@@ -6,10 +6,23 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
+  // Cargar usuario desde localStorage al iniciar
+  useEffect(() => {
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      try {
+        setUser(JSON.parse(savedUser));
+      } catch (error) {
+        console.error('Error al cargar usuario desde localStorage:', error);
+        localStorage.removeItem('user');
+      }
+    }
+  }, []);
+
   const login = async (credentials) => {
     try {
       const response = await axios.post('/api/auth/login', credentials);
-      const userData = response.data;
+      const userData = response.data.user || response.data;
       setUser(userData);
       localStorage.setItem('user', JSON.stringify(userData));
       return true;

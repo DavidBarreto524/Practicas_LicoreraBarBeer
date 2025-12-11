@@ -29,14 +29,14 @@ public class ProductoController {
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<Producto> obtenerProductoPorId(@PathVariable Integer id) {
+    public ResponseEntity<Producto> obtenerProductoPorId(@PathVariable Long id) {
         Optional<Producto> producto = productoRepository.findByIdAndActivoTrue(id);
         return producto.map(ResponseEntity::ok)
                       .orElse(ResponseEntity.notFound().build());
     }
     
     @GetMapping("/categoria/{categoriaId}")
-    public ResponseEntity<List<Producto>> obtenerProductosPorCategoria(@PathVariable Integer categoriaId) {
+    public ResponseEntity<List<Producto>> obtenerProductosPorCategoria(@PathVariable Long categoriaId) {
         List<Producto> productos = productoRepository.findByCategoriaIdAndActivoTrue(categoriaId);
         return ResponseEntity.ok(productos);
     }
