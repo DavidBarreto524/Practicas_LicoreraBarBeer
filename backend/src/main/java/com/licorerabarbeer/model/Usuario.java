@@ -15,6 +15,9 @@ public class Usuario {
     private String nombre;
     
     @Column(nullable = false, unique = true, length = 100)
+    private String email;
+    
+    @Column(nullable = false, unique = true, length = 100)
     private String username;
     
     @Column(nullable = false)
@@ -49,6 +52,14 @@ public class Usuario {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getUsername() {

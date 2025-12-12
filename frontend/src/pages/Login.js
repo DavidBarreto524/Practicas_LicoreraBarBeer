@@ -5,23 +5,37 @@ import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
 const Login = () => {
-  const [credentials, setCredentials] = useState({ username: '', password: '' });
+  const [credentials, setCredentials] = useState({ username: '', password: '', nombre: '' });
   const [error, setError] = useState('');
+  const [isRegister, setIsRegister] = useState(false);
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, register } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     try {
-      const success = await login(credentials);
-      if (success) {
-        navigate('/carta');
+      let success;
+      if (isRegister) {
+        success = await register(credentials);
+        if (success) {
+          setError('Usuario registrado exitosamente. Ahora puedes iniciar sesión.');
+          setIsRegister(false);
+          setCredentials({ username: '', password: '', nombre: '' });
+          return;
+        } else {
+          setError('Error al registrar usuario. Intente nuevamente.');
+        }
       } else {
-        setError('Usuario o contraseña incorrectos');
+        success = await login(credentials);
+        if (success) {
+          navigate('/');
+        } else {
+          setError('Usuario o contraseña incorrectos');
+        }
       }
     } catch (err) {
-      setError('Error al intentar iniciar sesión. Por favor, intente nuevamente.');
+      setError('Error al procesar la solicitud. Por favor, intente nuevamente.');
     }
   };
 
@@ -39,15 +53,27 @@ const Login = () => {
         <h2 className="text-center mb-4">LICORERA BAR BEER</h2>
         {error && <Alert variant="danger">{error}</Alert>}
         <Form onSubmit={handleSubmit}>
+          {isRegister && (
+            <Form.Group className="mb-3">
+              <Form.Label>Nombre (Opcional)</Form.Label>
+              <Form.Control
+                type="text"
+                name="nombre"
+                value={credentials.nombre}
+                onChange={handleChange}
+                placeholder="Ingrese su nombre"
+              />
+            </Form.Group>
+          )}
           <Form.Group className="mb-3">
-            <Form.Label>Usuario</Form.Label>
+            <Form.Label>{isRegister ? 'Número de Celular' : 'Usuario'}</Form.Label>
             <Form.Control
               type="text"
               name="username"
               value={credentials.username}
               onChange={handleChange}
               required
-              placeholder="Ingrese su usuario"
+              placeholder={isRegister ? 'Ingrese su número de celular' : 'Ingrese su usuario'}
             />
           </Form.Group>
 
@@ -63,8 +89,11 @@ const Login = () => {
             />
           </Form.Group>
 
-          <Button variant="primary" type="submit" className="w-100">
-            Iniciar Sesión
+          <Button variant="primary" type="submit" className="w-100 mb-3">
+            {isRegister ? 'Registrarse' : 'Iniciar Sesión'}
+          </Button>
+          <Button variant="link" onClick={() => { setIsRegister(!isRegister); setError(''); setCredentials({ username: '', password: '', nombre: '' }); }} className="w-100">
+            {isRegister ? '¿Ya tienes cuenta? Inicia Sesión' : '¿No tienes cuenta? Regístrate'}
           </Button>
         </Form>
       </div>

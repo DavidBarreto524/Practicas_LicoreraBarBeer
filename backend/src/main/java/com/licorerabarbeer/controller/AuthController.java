@@ -53,6 +53,7 @@ public class AuthController {
         String username = registerRequest.get("username");
         String password = registerRequest.get("password");
         String nombre = registerRequest.get("nombre");
+        String email = registerRequest.get("email");
 
         if (usuarioRepository.existsByUsername(username)) {
             Map<String, String> response = new HashMap<>();
@@ -63,6 +64,7 @@ public class AuthController {
         Usuario usuario = new Usuario();
         usuario.setNombre(nombre != null ? nombre : username);
         usuario.setUsername(username);
+        usuario.setEmail(email != null ? email : username + "@local.com");
         usuario.setPassword(passwordEncoder.encode(password));
         
         // Si el username es "Admin", asignar rol de ADMIN

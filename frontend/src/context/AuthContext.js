@@ -32,6 +32,16 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const register = async (userData) => {
+    try {
+      const response = await axios.post('/api/auth/register', userData);
+      return true;
+    } catch (error) {
+      console.error('Error during registration:', error);
+      return false;
+    }
+  };
+
   const logout = () => {
     setUser(null);
     localStorage.removeItem('user');
@@ -40,6 +50,7 @@ export const AuthProvider = ({ children }) => {
   const value = {
     user,
     login,
+    register,
     logout,
     isAuthenticated: !!user
   };
